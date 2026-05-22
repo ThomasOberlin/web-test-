@@ -2428,7 +2428,8 @@ VERIFIED DATA ONLY — never invent statistics. Permitted references:
       sender.appendChild(img);
       sender.appendChild(nameSpan);
     } else {
-      sender.textContent = 'You';
+      var _vpL=document.documentElement.lang||'en';if(_vpL==='zh-Hans')_vpL='zh';
+      sender.textContent=(window._vpT&&window._vpT[_vpL]&&window._vpT[_vpL].ask_you)||'You';
     }
     const bubble = document.createElement('div');
     bubble.className = 'vera-bubble';
@@ -2713,7 +2714,7 @@ VERIFIED DATA ONLY — never invent statistics. Permitted references:
         const response = await fetch('https://veripura-chat.tomsoberlin.workers.dev', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: window.VERIPURA_SYSTEM_PROMPT, messages: askHistory })
+          body: (function(){var _l=document.documentElement.lang||'en';var _li={'th':' Respond in Thai (ภาษาไทย).','vi':' Respond in Vietnamese (Tiếng Việt).','zh-Hans':' Respond in Simplified Chinese (简体中文).'};var _sp=window.VERIPURA_SYSTEM_PROMPT+(_li[_l]||'');return JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:_sp,messages:askHistory});})(),
         });
         const data = await response.json();
         askHideTyping();
@@ -3542,7 +3543,7 @@ pilot_p3:'You help shape what VeriPura prioritises — the corridors, frameworks
 pilot_p4:'EUDR enforcement is live. FSMA 204 is in effect. The window to get ahead of this is now.',
 pilot_cal_lbl:'Prefer to talk first?',pilot_cal_link:'Schedule a call with Onno & Thomas →',
 succ_title:'Message received.',succ_body:'Onno or Thomas will be in touch within one business day.',
-wto_label:'LIVE REGULATORY INTELLIGENCE'
+wto_label:'LIVE REGULATORY INTELLIGENCE',chat_title:'VeriPura · Ask the Founders',chat_sub:'Automated assistant · Onno & Thomas answer',ask_you:'You'
 },
 th:{
 stat_l1:'ของการปฏิเสธนำเข้า<br>เกิดจากความล้มเหลวด้านเอกสาร <cite style="font-size:0.6rem;opacity:0.55;font-style:normal;">(TRACES)</cite>',
@@ -3603,7 +3604,7 @@ pilot_p3:'คุณช่วยกำหนดทิศทางสิ่งท�
 pilot_p4:'การบังคับใช้ EUDR มีผลแล้ว FSMA 204 มีผลบังคับใช้แล้ว หน้าต่างในการก้าวนำคือตอนนี้',
 pilot_cal_lbl:'ต้องการคุยก่อนไหม?',pilot_cal_link:'นัดหมายกับ Onno & Thomas →',
 succ_title:'ได้รับข้อความแล้ว',succ_body:'Onno หรือ Thomas จะติดต่อภายในหนึ่งวันทำการ',
-wto_label:'ข้อมูลกฎระเบียบสด'
+wto_label:'ข้อมูลกฎระเบียบสด',chat_title:'VeriPura · ถามผู้ก่อตั้ง',chat_sub:'ผู้ช่วยอัตโนมัติ · Onno & Thomas ตอบ',ask_you:'คุณ'
 },
 vi:{
 stat_l1:'lô hàng nhập khẩu bị từ chối<br>do lỗi tài liệu <cite style="font-size:0.6rem;opacity:0.55;font-style:normal;">(TRACES)</cite>',
@@ -3664,7 +3665,7 @@ pilot_p3:'Bạn giúp định hình những gì VeriPura ưu tiên — hành lan
 pilot_p4:'Thực thi EUDR đã có hiệu lực. FSMA 204 đang áp dụng. Cửa sổ để đi trước là bây giờ.',
 pilot_cal_lbl:'Muốn nói chuyện trước?',pilot_cal_link:'Đặt lịch gọi với Onno & Thomas →',
 succ_title:'Đã nhận tin nhắn.',succ_body:'Onno hoặc Thomas sẽ liên hệ trong vòng một ngày làm việc.',
-wto_label:'THÔNG TIN PHÁP LÝ TRỰC TIẾP'
+wto_label:'THÔNG TIN PHÁP LÝ TRỰC TIẾP',chat_title:'VeriPura · Hỏi Nhà Sáng Lập',chat_sub:'Trợ lý tự động · Onno & Thomas trả lời',ask_you:'Bạn'
 },
 zh:{
 stat_l1:'的进口拒绝由<br>文件错误引起 <cite style="font-size:0.6rem;opacity:0.55;font-style:normal;">(TRACES)</cite>',
@@ -3725,7 +3726,7 @@ pilot_p3:'您帮助塑造VeriPura的优先级 — 对您业务最重要的走廊
 pilot_p4:'EUDR执法已生效。FSMA 204正在实施。抢先布局的窗口就是现在。',
 pilot_cal_lbl:'想先通话？',pilot_cal_link:'与Onno & Thomas预约通话 →',
 succ_title:'消息已收到。',succ_body:'Onno或Thomas将在一个工作日内联系您。',
-wto_label:'实时法规情报'
+wto_label:'实时法规情报',chat_title:'VeriPura · 问创始人',chat_sub:'自动助手 · Onno & Thomas 回答',ask_you:'您'
 }
 };
 // Merge new translations into window._vpT
@@ -3874,6 +3875,8 @@ var extraMAP=[
   ['.applets-grid .applet-card:nth-child(2) .applet-link.primary','app_c2_link',false],
   ['.applets-grid .applet-card:nth-child(3) .applet-name','app_c3_name',false],
   ['.applets-grid .applet-card:nth-child(3) .applet-desc','app_c3_desc',false],
+  ['.ask-chat-title','chat_title',false],
+  ['.ask-chat-sub','chat_sub',false],
   ['.pilot-slot-item:nth-child(1) .pilot-slot-label','pilot_imp_lbl',false],
   ['.pilot-slot-item:nth-child(3) .pilot-slot-label','pilot_par_lbl',false],
   ['.pilot-pitch-lead','pilot_lead',false],
