@@ -3889,24 +3889,26 @@ var extraMAP=[
   ['#pilot-form-success>div:nth-child(2)','succ_title',false]
 ];
 
-// Push new MAP entries and wrap _vpApply with custom handlers
+// Push extra MAP entries (mutates the same array applyLang iterates)
 if(window._vpMAP){window._vpMAP.push.apply(window._vpMAP,extraMAP);}
-if(window._vpApply){
-  var _origApply=window._vpApply;
-  window._vpApply=function(){
-    _origApply();
+
+// Wrap setLang so custom handlers also fire on every language switch
+if(window.setLang){
+  var _origSetLang=window.setLang;
+  window.setLang=function(lng,btn){
+    _origSetLang(lng,btn);
     applyErrLabel();
     applySuccBody();
     applyChannelProof();
   };
 }
 
-// Run on DOM ready or immediately if already loaded
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',function(){window._vpApply&&window._vpApply();});
-}else{
-  window._vpApply&&window._vpApply();
-}
+// Run custom handlers after the main DOMContentLoaded has applied the saved language
+document.addEventListener('DOMContentLoaded',function(){
+  applyErrLabel();
+  applySuccBody();
+  applyChannelProof();
+});
 })();
 </script>
 </body>
